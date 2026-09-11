@@ -39,7 +39,7 @@ function Logo() {
           </div>
           <div className='heroStat'>
             <span className='heroStatLabel'>Status</span>
-            <span className='heroStatValue'>Open to Work</span>
+            <span className='heroStatValue'>Major Incident Mgmt / Financial Services</span>
           </div>
         </div>
       </div>
