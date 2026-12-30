@@ -78,7 +78,7 @@ export default function App() {
           <div className="cols">
             <div>
               <p className="lead">I like finding out why something broke, and learning how a thing works well enough to change it.</p>
-              <p>I coordinate major incidents in financial services from Pittsburgh. I also spent years in hotel operations, auditing, troubleshooting and automating the repetitive parts. I studied cybersecurity and information assurance at Western Governors University and software engineering at Per Scholas.</p>
+              <p>I coordinate major incidents in financial services from Pittsburgh. I studied cybersecurity and information assurance at Western Governors University and software engineering at Per Scholas.</p>
               <div id="resume" className="links">
                 <a className="main" href={resume} {...out}>Open résumé</a>
                 <a className="quiet" href={resume} download="Kenneth_Rakentine_Resume.pdf">Download résumé</a>
