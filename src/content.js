@@ -157,9 +157,8 @@ export const projects = [
   {
     id: 'gear-crawler', figure: 'windows', title: 'Gear Crawler', short: 'Gear Crawler',
     kind: 'Chrome extension',
-    body: 'A deep search for used and new audio gear. Build a query from exact phrases, exclusions, condition and price, run it across marketplaces and shops, and save it as an alert that flags new listings.',
-    note: 'No public release yet.',
-    links: [],
+    body: 'A deep search for used and new audio gear. Build a query from exact phrases, exclusions, condition and price, run it across Craigslist, Reverb, eBay and dozens of shops, and save it as an alert that flags new listings.',
+    links: [['Source and install steps', 'https://github.com/De-Pattern/gear-crawler/tree/main/gear-crawler']],
     ground: '#cbcbc9', ink: '#0c0c0c', accent: '#4a4a52',
   },
   {
