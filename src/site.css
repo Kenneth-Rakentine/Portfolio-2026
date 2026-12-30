@@ -1,0 +1,92 @@
+:root { --ground: #121315; --ink: #eceae5; --accent: #c25468; --gut: clamp(20px, 3.4vw, 56px); --col: min(36vw, 560px) }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { background: var(--ground); scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { color: var(--ink); font: 400 17px/1.55 'Archivo Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none }
+.skip { position: fixed; left: var(--gut); top: -60px; z-index: 20; background: var(--ink); color: var(--ground); padding: 8px 14px }
+.skip:focus { top: 12px }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gut); color: var(--ink); pointer-events: none; font-size: 15px }
+.bar::before { content: ''; position: absolute; inset: 0 0 -26px; z-index: -1; background: linear-gradient(color-mix(in srgb, var(--ground) 88%, black) 45%, transparent); opacity: 0; transition: opacity .3s }
+.bar.past::before { opacity: 1 }
+.bar .name { transition: opacity .3s }
+.bar:not(.past) .name:not(:focus-visible) { opacity: 0 }
+.bar a { pointer-events: auto; text-decoration: none; padding: 6px 0 }
+.bar a:hover { text-decoration: underline }
+.bar .name { font-weight: 640 }
+.bar nav { display: flex; gap: clamp(14px, 2vw, 30px) }
+
+h1, .title, .about h2 { font-weight: 720; font-stretch: 125%; letter-spacing: -.035em; line-height: .9 }
+h1 span, .title span { display: block; white-space: nowrap }
+
+.hero { min-height: 135svh; color: var(--c-ink) }
+.hero > div { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 92px var(--gut) 74px }
+h1 { font-size: clamp(38px, 11.3vw, 220px); margin-left: -.04em }
+.hero p { max-width: 25ch; font-size: clamp(20px, 1.9vw, 29px); line-height: 1.25; align-self: flex-end; text-wrap: balance }
+
+.opener { color: var(--c-ink); padding: 0 var(--gut); min-height: 62svh; display: grid; gap: 20px; align-content: center; justify-items: start }
+.opener h2 { font-weight: 560; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance }
+.opener p { width: var(--col); max-width: 52ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45 }
+#work .opener { min-height: 48svh }
+
+.chapter { color: var(--c-ink); min-height: 150svh; scroll-margin-top: -25svh; padding: 0 var(--gut); display: grid; align-items: center }
+.words { width: var(--col) }
+.title { font-size: min(136px, calc(var(--col) / (var(--len) * .7))); margin: 0 0 .32em -.03em }
+.kind { font-weight: 620; font-size: 17px; line-height: 1.35; margin-bottom: 12px }
+.body { max-width: 46ch; margin-bottom: 12px; text-wrap: pretty }
+.links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px }
+.main { display: inline-block; font: inherit; font-weight: 620; color: var(--c-ground); background: var(--c-ink); border: 0; padding: 11px 18px 12px; text-decoration: none; cursor: pointer }
+.main:hover { background: var(--c-accent); color: var(--c-ground) }
+.quiet { display: inline-block; padding: 8px 0 }
+.quiet:hover { text-decoration-thickness: 2px }
+
+.dial { position: fixed; left: var(--gut); right: var(--gut); bottom: 0; z-index: 10; color: var(--ink); font-size: 14px; pointer-events: none }
+.dial ol { list-style: none; display: flex; align-items: flex-end }
+.dial li { flex: 1; pointer-events: auto }
+.dial a { position: relative; display: block; height: 40px; text-decoration: none }
+.dial a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: 9px; background: currentColor; opacity: .5; transition: height .25s, opacity .25s }
+.dial a:hover::after { height: 16px; opacity: 1 }
+.dial a.on::after { height: 22px; width: 3px; opacity: 1; background: var(--accent) }
+.dial span { position: absolute; left: 0; bottom: 24px; white-space: nowrap; opacity: 0; font-weight: 560 }
+.dial li:nth-last-child(-n+4) span { left: auto; right: 0 }
+.dial a:hover span, .dial a:focus-visible span, .dial a.on span { opacity: 1 }
+.dial ol:hover a.on:not(:hover) span { opacity: 0 }
+
+.about { color: var(--c-ink); padding: 34svh var(--gut) 90px }
+.about h2 { font-size: clamp(48px, 9vw, 150px); margin: 0 0 .5em -.03em }
+.cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 120px); margin-bottom: 20svh }
+.cols p { max-width: 54ch }
+.lead { font-size: clamp(21px, 2vw, 30px); line-height: 1.28; margin-bottom: 1em; text-wrap: pretty }
+dt { font-weight: 620 }
+dd { margin-bottom: 20px; max-width: 48ch }
+#contact { scroll-margin-top: 90px; margin-bottom: 14svh }
+#contact h2 { font-size: clamp(40px, 5vw, 84px); font-stretch: 110%; margin: 0 }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px }
+label { font-weight: 560; font-size: 15px }
+.wide { grid-column: 1 / -1 }
+input, textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: 400 17px/1.4 inherit; font-family: inherit; color: inherit; background: rgb(18 19 21 / .82); border: 1px solid #8d8b87; border-radius: 0; resize: vertical }
+input:focus, textarea:focus { outline: 2px solid var(--c-ink); outline-offset: 0 }
+form .main { justify-self: start }
+form [role=status] { align-self: center; font-size: 15px }
+.reach { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 34px }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; font-size: 14px }
+
+@media (max-width: 819px) {
+  :root { --col: calc(100vw - 2 * var(--gut)) }
+  body { font-size: 16px }
+  .bar { font-size: 14px; padding: 14px var(--gut) }
+  .hero > div { padding: 74px var(--gut) 84px }
+  h1 { font-size: 13.6vw }
+  .chapter { min-height: 165svh; scroll-margin-top: -32.5svh }
+  .dial span { display: none }
+  .words { padding-top: 46svh }
+  .title { font-size: min(76px, calc(var(--col) / (var(--len) * .7))) }
+  .cols { grid-template-columns: 1fr }
+  .about { padding-top: 24svh }
+  .dial a { height: 34px }
+  form { grid-template-columns: 1fr }
+}
+@media (max-width: 420px) { .bar .name { max-width: 5.2em; line-height: 1.05 } .bar { align-items: flex-start } .bar nav { gap: 13px } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
